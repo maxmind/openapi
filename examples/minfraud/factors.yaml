@@ -198,7 +198,6 @@ value:
   shipping_address:
     distance_to_billing_address: 22
     distance_to_ip_location: 15
-    is_high_risk: true
     is_in_ip_country: true
     is_postal_in_city: true
     latitude: 37.632

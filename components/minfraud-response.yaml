@@ -379,11 +379,6 @@ schemas:
               billing address. When MaxMind cannot locate an address more
               precisely, it uses country or subdivision coordinates, which can
               make this distance inaccurate.
-          is_high_risk:
-            type: boolean
-            description: >-
-              True if MaxMind associates the shipping address with fraudulent
-              transactions. Present only when a shipping address was given.
   Phone:
     type: object
     description: minFraud risk data about a billing or shipping phone number.
