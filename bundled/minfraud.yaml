@@ -1212,7 +1212,7 @@ components:
             - The value '1.2.3' is not a valid IP address.
     AddressInsights:
       type: object
-      description: minFraud risk data about a billing address.
+      description: minFraud risk data about a billing or shipping address.
       properties:
         distance_to_ip_location:
           type: integer
@@ -1771,9 +1771,6 @@ components:
             distance_to_billing_address:
               type: integer
               description: The distance, in kilometers, from the shipping address to the billing address. When MaxMind cannot locate an address more precisely, it uses country or subdivision coordinates, which can make this distance inaccurate.
-            is_high_risk:
-              type: boolean
-              description: True if MaxMind associates the shipping address with fraudulent transactions. Present only when a shipping address was given.
     Insights:
       description: The minFraud Insights response. It has every field in the Score response, plus more IP intelligence and risk factor data.
       allOf:
@@ -2266,7 +2263,6 @@ components:
         shipping_address:
           distance_to_billing_address: 22
           distance_to_ip_location: 15
-          is_high_risk: true
           is_in_ip_country: true
           is_postal_in_city: true
           latitude: 37.632
@@ -2472,7 +2468,6 @@ components:
         shipping_address:
           distance_to_billing_address: 22
           distance_to_ip_location: 15
-          is_high_risk: true
           is_in_ip_country: true
           is_postal_in_city: true
           latitude: 37.632
