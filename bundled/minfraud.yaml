@@ -1212,7 +1212,7 @@ components:
             - The value '1.2.3' is not a valid IP address.
     AddressInsights:
       type: object
-      description: minFraud risk data about a billing address.
+      description: minFraud risk data about a billing or shipping address.
       properties:
         distance_to_ip_location:
           type: integer
