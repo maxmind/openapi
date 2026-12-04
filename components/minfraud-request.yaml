@@ -764,15 +764,13 @@ schemas:
     type: object
     description: >-
       A report of a transaction as fraud, legitimate, or another outcome. You
-      must give at least one of `ip_address`, `maxmind_id`, `minfraud_id`, and
+      must give at least one of `maxmind_id`, `minfraud_id`, and
       `transaction_id`. Give as many of them as you have. This helps MaxMind
       match the report to the original transaction.
     required:
       - tag
     additionalProperties: false
     anyOf:
-      - required:
-          - ip_address
       - required:
           - maxmind_id
       - required:
@@ -785,12 +783,6 @@ schemas:
         description: >-
           The reason code your payment processor gives for a chargeback. It must
           not contain a NUL character.
-      ip_address:
-        type: string
-        anyOf:
-          - format: ipv4
-          - format: ipv6
-        description: The IP address of the customer placing the order.
       maxmind_id:
         type: string
         pattern: "^[0-9A-Z]{8}$"

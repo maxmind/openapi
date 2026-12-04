@@ -162,7 +162,7 @@ paths:
     post:
       operationId: reportTransaction
       summary: Report a transaction's outcome
-      description: Reports a transaction as fraud, legitimate, or another outcome, so MaxMind can use it to improve future risk scores. Give at least one of `ip_address`, `maxmind_id`, `minfraud_id`, and `transaction_id` in the request body so MaxMind can match the report to the original transaction.
+      description: Reports a transaction as fraud, legitimate, or another outcome, so MaxMind can use it to improve future risk scores. Give at least one of `maxmind_id`, `minfraud_id`, and `transaction_id` in the request body so MaxMind can match the report to the original transaction.
       tags:
         - Report a Transaction
       externalDocs:
@@ -425,9 +425,7 @@ components:
         - `PARAMETER_UNKNOWN`: the request has a key this endpoint does not use.
         - `TAG_REQUIRED`: the request has no `tag`.
         - `TAG_INVALID`: `tag` is not one of the accepted values.
-        - `TRANSACTION_ID_REQUIRED`: the request has none of `ip_address`, `maxmind_id`, `minfraud_id`, and `transaction_id`.
-        - `IP_ADDRESS_INVALID`: `ip_address` is not a valid IPv4 or IPv6 address.
-        - `IP_ADDRESS_RESERVED`: `ip_address` is in a reserved or private range.
+        - `TRANSACTION_ID_REQUIRED`: the request has none of `maxmind_id`, `minfraud_id`, and `transaction_id`.
         - `MAXMIND_ID_INVALID`: `maxmind_id` is not a valid MaxMind ID. It must be 8 characters of digits and uppercase letters.
         - `MINFRAUD_ID_INVALID`: `minfraud_id` is not a valid UUID.
         - `NOTES_INVALID`: `notes` is over 1000 Unicode characters or contains a NUL character.
@@ -1839,13 +1837,11 @@ components:
                 $ref: '#/components/schemas/RiskScoreReason'
     TransactionReport:
       type: object
-      description: A report of a transaction as fraud, legitimate, or another outcome. You must give at least one of `ip_address`, `maxmind_id`, `minfraud_id`, and `transaction_id`. Give as many of them as you have. This helps MaxMind match the report to the original transaction.
+      description: A report of a transaction as fraud, legitimate, or another outcome. You must give at least one of `maxmind_id`, `minfraud_id`, and `transaction_id`. Give as many of them as you have. This helps MaxMind match the report to the original transaction.
       required:
         - tag
       additionalProperties: false
       anyOf:
-        - required:
-            - ip_address
         - required:
             - maxmind_id
         - required:
@@ -1856,12 +1852,6 @@ components:
         chargeback_code:
           type: string
           description: The reason code your payment processor gives for a chargeback. It must not contain a NUL character.
-        ip_address:
-          type: string
-          anyOf:
-            - format: ipv4
-            - format: ipv6
-          description: The IP address of the customer placing the order.
         maxmind_id:
           type: string
           pattern: ^[0-9A-Z]{8}$
@@ -2494,7 +2484,6 @@ components:
     transaction-report:
       summary: Transaction report request
       value:
-        ip_address: 1.2.3.4
         tag: suspected_fraud
         transaction_id: '1'
     report-bad-request:
