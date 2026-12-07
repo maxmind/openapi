@@ -181,9 +181,8 @@ paths:
       description: >-
         Reports a transaction as fraud, legitimate, or another outcome, so
         MaxMind can use it to improve future risk scores. Give at least one of
-        `ip_address`, `maxmind_id`, `minfraud_id`, and `transaction_id` in the
-        request body so MaxMind can match the report to the original
-        transaction.
+        `maxmind_id`, `minfraud_id`, and `transaction_id` in the request body so
+        MaxMind can match the report to the original transaction.
       tags:
         - Report a Transaction
       externalDocs:
@@ -495,13 +494,8 @@ components:
 
         - `TAG_INVALID`: `tag` is not one of the accepted values.
 
-        - `TRANSACTION_ID_REQUIRED`: the request has none of `ip_address`,
-        `maxmind_id`, `minfraud_id`, and `transaction_id`.
-
-        - `IP_ADDRESS_INVALID`: `ip_address` is not a valid IPv4 or IPv6
-        address.
-
-        - `IP_ADDRESS_RESERVED`: `ip_address` is in a reserved or private range.
+        - `TRANSACTION_ID_REQUIRED`: the request has none of `maxmind_id`,
+        `minfraud_id`, and `transaction_id`.
 
         - `MAXMIND_ID_INVALID`: `maxmind_id` is not a valid MaxMind ID. It must
         be 8 characters of digits and uppercase letters.
