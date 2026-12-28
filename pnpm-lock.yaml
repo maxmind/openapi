@@ -9,16 +9,16 @@ importers:
   .:
     devDependencies:
       '@redocly/cli':
-        specifier: ^2.91.0
-        version: 2.91.0
+        specifier: ^2.98.0
+        version: 2.98.0
       prettier:
         specifier: ^3.10.3
         version: 3.10.3
 
 packages:
 
-  '@redocly/cli@2.91.0':
-    resolution: {integrity: sha512-3nzMSK2/6Z7xe1DB9auhvpmzVxkdAYlHhNJSvIguMOHhs9nOxv1QPnbYL2M3QKNo1+Q9hWEGMAROCGfaHWL24w==}
+  '@redocly/cli@2.98.0':
+    resolution: {integrity: sha512-06PxK6szK4CGsiy9xQbju5EGxvVl4mUsiOkmiLzjsE8zEk9Qq5NP1B9TN8nMad0R0bsA02jTvZJt5I8Z/4BXrA==}
     engines: {node: '>=22.13.0', npm: '>=10'}
     hasBin: true
 
@@ -29,6 +29,6 @@ packages:
 
 snapshots:
 
-  '@redocly/cli@2.91.0': {}
+  '@redocly/cli@2.98.0': {}
 
   prettier@3.10.3: {}
